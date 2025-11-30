@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <header>
+        <h1> Movie Land 🎬</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder=" Search for a movie ...">
+            <button id="searchBtn">Search</button>
+        </div>
+    </header>
+
+
+
+    <div class="filter-container">
+        <select id="genreSelect">
+            <option value="">🎭 All Genres</option>
+        </select>
+    </div>
+
+
+
+    <h2 id="section-title">Popular Movies</h2>
+    <div id="results" class="movies-grid"></div>
+    <div id="pagination"></div>
+
+
+
+
+
+
+    <main class="container main-content">
+
+        <!-- Movie Cards -->
+        <section id="results" class="results-grid" aria-live="polite">
+
+        </section>
+
+        <!-- Pagination controls -->
+        <nav class="pagination" aria-label=" Pagination">
+            <button id="prevBtn" disabled aria-label="Last page">Prev</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextBtn" disabled aria-label="Next page">Next</button>
+        </nav>
+
+    </main>
+
+
+
+    <!-- Movie Details Modal -->
+    <div id="movieModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="modal-close">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

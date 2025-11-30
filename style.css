@@ -1,0 +1,267 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #121212;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #1f1f1f;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+}
+
+#searchBtn {
+    padding: 10px 20px;
+    background: #ff3f3f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#searchBtn:hover {
+    background: #ff1f1f;
+}
+
+/* Section Title */
+#section-title {
+    margin: 20px;
+    text-align: center;
+    font-size: 1.8rem;
+}
+/* ===== Genre Filter ===== */
+.filter-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+#genreSelect {
+    padding: 10px 15px;
+    background: #1f1f1f;
+    color: #fff;
+    border: 2px solid #ff3f3f;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+#genreSelect:hover {
+    background: #ff3f3f;
+    color: #fff;
+}
+
+
+/* Movies Grid */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 0 20px 40px 20px;
+    margin: 0 auto;
+    max-width: 1400px;
+}
+
+
+.movie-card {
+    background: #1f1f1f;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+.movie-card img {
+    width: 100%;
+    display: block;
+}
+
+.movie-card h2 {
+    padding: 10px;
+    font-size: 1rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.movie-card p {
+    text-align: center;
+    padding: 0 0 10px 0;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 40px;
+    align-items: center;
+}
+
+.pagination button {
+    padding: 8px 15px;
+    background: #ff3f3f;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    color: #fff;
+}
+
+.pagination button:hover {
+    background: #ff1f1f;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    overflow: auto;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+  background: #1f1f1f;
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+  color: #fff;
+  width: 80%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.modal-content-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.modal-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.modal-image img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.modal-details {
+  flex: 2;
+  text-align: left;
+}
+
+.modal-details h2 {
+  color: #ff3f3f;
+  margin-bottom: 10px;
+}
+
+.modal-details p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content-inner {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-image img {
+    max-width: 50%;
+  }
+
+  .modal-details {
+    text-align: center;
+  }
+}
+
+/* ===== Details Button ===== */
+.details-btn {
+    display: block;
+    margin: 10px auto 15px auto;
+    background: #ff3f3f;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.details-btn:hover {
+    background: #ff1f1f;
+    transform: scale(1.05);
+}
+strong {
+    color: #ff3f3f;
+}
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    background: transparent;
+    border: none;
+    color: #ff1f1f;
+    cursor: pointer;
+}
